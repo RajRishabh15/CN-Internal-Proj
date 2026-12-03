@@ -1,0 +1,50 @@
+:root{--ink:#121113;--char:#1f1d21;--line:#3a353b;--parch:#ecdfc2;--parch-ink:#2a2118;--text:#eee6d6;--muted:#b3a996;--crimson:#a5202e;--gold:#c2a15a;
+  --head:'Shippori Mincho',Georgia,serif;--body:'Zen Kaku Gothic New',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--body);color:var(--text);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;
+  background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' fill='none' stroke='%23c2a15a' stroke-opacity='.08'%3E%3Ccircle cx='30' cy='30' r='28'/%3E%3Ccircle cx='30' cy='30' r='19'/%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3Ccircle cx='0' cy='15' r='14'/%3E%3Ccircle cx='60' cy='15' r='14'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:var(--head);line-height:1.25;margin:0 0 .6rem}
+h1{font-size:clamp(2rem,6vw,3.4rem)}
+a{color:var(--gold)}
+.top{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between;align-items:center;padding:.8rem 16px;background:var(--char);border-bottom:3px solid var(--crimson)}
+.brand{font-family:var(--head);font-size:1.25rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.6rem}
+.seal{display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;background:var(--crimson);color:var(--parch);border-radius:6px;transform:rotate(-6deg)}
+nav{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+nav a{color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{color:var(--text);border-color:var(--gold)}
+main{width:min(1040px,100%);margin:0 auto;padding:2rem 16px;flex:1;animation:rise .35s ease}
+main:focus{outline:none}
+footer{padding:1rem 16px;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));align-items:start}
+.panel{background:var(--char);border:1px solid var(--line);border-top:3px solid var(--gold);padding:1.2rem;border-radius:4px;margin-bottom:1.2rem}
+/* a submission drawn as an unrolled scroll: wooden rods top and bottom */
+.scroll{position:relative;background:var(--parch);color:var(--parch-ink);padding:1.6rem 1.3rem;margin:12px 6px 1.4rem;box-shadow:0 8px 24px #0008;transition:transform .2s}
+.scroll::before,.scroll::after{content:"";position:absolute;left:-6px;right:-6px;height:12px;border-radius:6px;background:linear-gradient(#6b4a2b,#3a2615)}
+.scroll::before{top:-6px}.scroll::after{bottom:-6px}
+.scroll:hover{transform:translateY(-3px)}
+.scroll a{color:var(--crimson);font-weight:700}
+.scroll p{overflow-wrap:anywhere}
+.stamp{display:inline-block;border:2px solid var(--crimson);color:var(--crimson);padding:0 .5rem;transform:rotate(-3deg);font-weight:700;font-size:.85rem;border-radius:3px}
+.panel .stamp{color:var(--gold);border-color:var(--gold)}
+label{display:block;font-weight:700;margin:.8rem 0 .25rem}
+input,textarea,select{width:100%;font:inherit;padding:.55rem .7rem;background:#fbf5e6;color:var(--parch-ink);border:1px solid #8c7a55;border-radius:3px}
+textarea{min-height:90px;resize:vertical}
+input[type=checkbox]{width:auto;margin-right:.5rem}
+.check{font-weight:400}
+button,.btn{font:inherit;font-weight:700;display:inline-block;margin-top:1rem;padding:.55rem 1.2rem;background:var(--crimson);color:#fff;border:1px solid var(--crimson);border-radius:3px;cursor:pointer;text-decoration:none;transition:filter .2s}
+button:hover,.btn:hover{filter:brightness(1.2)}
+.btn.ghost,button.ghost{background:transparent;color:var(--gold);border-color:var(--gold)}
+.scroll .btn{color:#fff}
+nav button{margin:0;padding:.2rem .8rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hint{color:var(--muted);font-size:.9rem}
+.scroll .hint{color:#6a5b43}
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:.7rem .6rem;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--gold);font-family:var(--head)}
+tr.first td{background:#c2a15a22;font-weight:700}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--parch);color:var(--parch-ink);padding:.6rem 1.2rem;border-left:6px solid var(--crimson);opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw}
+#toast.show{opacity:1}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
