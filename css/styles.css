@@ -413,10 +413,11 @@ footer {
 .hero-scroll-cue {
   position: absolute;
   bottom: 4.1rem;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  width: max-content;
+  margin: 0 auto;
   z-index: 20;
-  margin: 0;
   font-size: .74rem;
   font-weight: 600;
   letter-spacing: .16em;
@@ -433,13 +434,13 @@ footer {
   align-items: center;
   gap: .5rem;
   box-shadow: 0 6px 18px rgba(18, 9, 24, 0.35);
-  transition: transform .18s ease, background .2s, border-color .2s, box-shadow .2s;
+  transition: background .2s, border-color .2s, box-shadow .2s;
 }
 button.hero-scroll-cue:hover:not(:disabled) {
-  transform: translateX(-50%) translateY(-2px);
-  background: rgba(62, 34, 76, 0.78);
+  transform: none;
+  background: rgba(62, 34, 76, 0.82);
   border-color: var(--gold);
-  box-shadow: 0 10px 24px rgba(18, 9, 24, 0.45);
+  box-shadow: 0 8px 22px rgba(227, 82, 140, 0.25);
 }
 .hero-scroll-cue span {
   display: inline-block;
