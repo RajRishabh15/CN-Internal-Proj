@@ -8,17 +8,19 @@ A hackathon submission and judging platform with a Shinobi visual theme.
 Collecting hackathon projects and scores across forms, chats and spreadsheets loses links and makes results hard to compare. This puts submission, judging and results in one place.
 
 ## Features
+- 3D layered Shinobi shrine hero diorama with mouse-driven depth parallax, swinging lanterns, and 3D-projected sakura petals & lantern embers
+- 3D tilt mission scrolls with wooden rods, hanko seals, and specular sheen
 - Team registration (two members) and team profile
 - Project submission: description, technologies, GitHub link, live demo link
 - Presentation/document upload (PDF, PPT, DOC, up to 1 MB)
-- Judge dashboard showing only assigned submissions
+- Judge dashboard showing only assigned submissions, plus a live weighted score ring and range sliders in the review chamber
 - Organizer-defined weighted scoring criteria, and written feedback
 - Organizer controls for judge assignment and publishing results
-- Leaderboard; submissions and reviews lock once results are published
+- 3D podium and ranked leaderboard; submissions and reviews lock once results are published
 - Responsive layout, keyboard focus styles, reduced-motion support
 
 ## Technologies
-HTML, CSS, vanilla JavaScript, browser `localStorage`, Google Fonts (Shippori Mincho, Zen Kaku Gothic New). No libraries or build step.
+HTML, CSS (3D perspective transforms & custom properties), vanilla JavaScript (`js/store.js`, `js/effects3d.js`, `js/app.js`), HTML5 Canvas 3D particle engine, browser `localStorage`, Google Fonts (Shippori Mincho, Zen Kaku Gothic New). No libraries or build step.
 
 ## Installation and local setup
 1. Clone the repository: `git clone <your-repo-url>`
