@@ -95,10 +95,10 @@ function shrineDiorama() {
       </div>
     </div>
 
-    <div class="hero-scroll-cue" aria-hidden="true">
+    <button type="button" class="hero-scroll-cue" data-scroll-to="trials">
       Explore the Path
       <span></span>
-    </div>
+    </button>
   </section>`;
 }
 
@@ -117,7 +117,7 @@ const views = {
           <div class="stat-pill"><span class="stat-label">Review Status</span><span class="stat-val" style="font-size:1.1rem">${statusLabel}</span></div>
         </div>
 
-        <h2>The Three Trials</h2>
+        <h2 id="trials">The Three Trials</h2>
         <p class="hint" style="margin-bottom:1.25rem">Every team follows the way of the scroll from clan registration to the final verdict.</p>
         <div class="grid">
           <div class="trial-card">
@@ -460,6 +460,12 @@ app.addEventListener('input', e => {
 });
 
 document.addEventListener('click', e => {
+  const scrollBtn = e.target.closest('[data-scroll-to]');
+  if (scrollBtn) {
+    document.getElementById(scrollBtn.dataset.scrollTo)?.scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+
   const demoBtn = e.target.closest('[data-demo-user]');
   if (demoBtn) {
     const form = demoBtn.closest('form');
