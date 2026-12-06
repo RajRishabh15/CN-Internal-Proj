@@ -138,7 +138,12 @@ const views = {
         </div>
 
         ${featured.length ? `<h2 style="margin-top:2.2rem">Recent Sealed Scrolls</h2>
-          <div class="grid">${featured.map(([id, t]) => scrollCard(id, t)).join('')}</div>` : ''}
+          <div class="scroll-showcase">
+            <div class="scroll-showcase-cards">${featured.map(([id, t]) => scrollCard(id, t)).join('')}</div>
+            <div class="ninja-guide" aria-hidden="true">
+              <img src="assets/shinobi-ninja.png" alt="">
+            </div>
+          </div>` : ''}
       </div>`;
   },
 

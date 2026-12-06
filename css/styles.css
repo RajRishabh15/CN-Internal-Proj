@@ -432,11 +432,14 @@ footer {
   display: inline-flex;
   align-items: center;
   gap: .5rem;
-  transition: background .2s, border-color .2s;
+  box-shadow: 0 6px 18px rgba(18, 9, 24, 0.35);
+  transition: transform .18s ease, background .2s, border-color .2s, box-shadow .2s;
 }
-.hero-scroll-cue:hover {
+button.hero-scroll-cue:hover:not(:disabled) {
+  transform: translateX(-50%) translateY(-2px);
   background: rgba(62, 34, 76, 0.78);
   border-color: var(--gold);
+  box-shadow: 0 10px 24px rgba(18, 9, 24, 0.45);
 }
 .hero-scroll-cue span {
   display: inline-block;
@@ -618,6 +621,39 @@ footer {
   gap: .65rem;
   align-items: center;
   margin-top: .85rem;
+}
+
+/* --- Recent Sealed Scrolls + Anime Ninja Pointer --- */
+.scroll-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 340px);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.scroll-showcase-cards {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.ninja-guide {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.22s ease-out;
+}
+.ninja-guide img {
+  position: relative;
+  width: 100%;
+  max-width: 245px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 16px 28px rgba(18, 9, 24, 0.55));
+  animation: ninja-float 4.2s ease-in-out infinite;
 }
 
 /* --- Stamps & Badges --- */
@@ -895,6 +931,10 @@ tr.first td { background: rgba(227, 82, 140, 0.16); font-weight: 700; }
   0%, 100% { opacity: 0.45; transform: rotate(45deg) translate(-1px, -1px); }
   50% { opacity: 1; transform: rotate(45deg) translate(1px, 1px); }
 }
+@keyframes ninja-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
 
 /* --- Responsive --- */
 @media (max-width: 780px) {
@@ -908,6 +948,8 @@ tr.first td { background: rgba(227, 82, 140, 0.16); font-weight: 700; }
   .home-section { padding-top: 1.4rem; }
   .chamber-stats { margin-top: 0; }
   .kanji-bg { font-size: 9rem; }
+  .scroll-showcase { grid-template-columns: 1fr; }
+  .ninja-guide { max-width: 240px; margin: 0 auto; }
   .podium { grid-template-columns: 1fr; }
   .podium-card.rank-1, .podium-card.rank-2, .podium-card.rank-3 {
     order: initial;
@@ -917,5 +959,5 @@ tr.first td { background: rgba(227, 82, 140, 0.16); font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .scene-3d, .hero-copy, .scroll, .trial-card, .podium-card { transform: none !important; }
+  .scene-3d, .hero-copy, .scroll, .trial-card, .podium-card, .ninja-guide { transform: none !important; }
 }

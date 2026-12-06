@@ -84,6 +84,7 @@ const Effects3D = (() => {
     document.querySelectorAll('.scroll').forEach(el => attachTilt(el, 5.5));
     document.querySelectorAll('.trial-card').forEach(el => attachTilt(el, 8));
     document.querySelectorAll('.podium-card').forEach(el => attachTilt(el, 7));
+    document.querySelectorAll('.ninja-guide').forEach(el => attachTilt(el, 6));
   }
 
   // --- 3. 3D Projected Sakura Petals & Golden Embers ---
