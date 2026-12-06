@@ -52,177 +52,37 @@ function scrollCard(id, t, extra = '') {
 }
 
 function shrineDiorama() {
-  return `<section class="hero-stage" aria-label="Shinobi Shrine 3D Scene">
+  return `<section class="hero-stage" aria-label="Samurai Yashiki 3D Scene">
     <div class="scene-3d" aria-hidden="true">
-      <!-- Layer 0: Twilight sky, rising moon/sun glow & clouds -->
-      <div class="scene-layer layer-sky">
-        <svg class="scene-svg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <radialGradient id="duskSun" cx="62%" cy="32%" r="36%">
-              <stop offset="0%" stop-color="#ffdcb8" stop-opacity=".7"/>
-              <stop offset="38%" stop-color="#e28e88" stop-opacity=".28"/>
-              <stop offset="100%" stop-color="#3a2335" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="cloudGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#f2b8b5" stop-opacity="0"/>
-              <stop offset="50%" stop-color="#f5c6bc" stop-opacity=".24"/>
-              <stop offset="100%" stop-color="#f2b8b5" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <rect width="1440" height="800" fill="url(#duskSun)"/>
-          <circle cx="910" cy="240" r="105" fill="#ffe7cc" opacity=".18"/>
-          <path d="M80 190 Q240 145 430 180 T780 165 T1160 190 L1160 220 L80 220 Z" fill="url(#cloudGrad)"/>
-          <path d="M420 110 Q640 72 860 112 T1320 98 L1320 132 L420 132 Z" fill="url(#cloudGrad)"/>
-        </svg>
+      <!-- Depth Plane 1: Realistic Samurai Yashiki & Mountain Valley -->
+      <div class="scene-layer layer-backdrop">
+        <img class="hero-photo" src="assets/samurai-house.jpg" alt="">
+        <div class="photo-grade"></div>
       </div>
 
-      <!-- Layer 1: Far Misty Mountain Peaks -->
-      <div class="scene-layer layer-peaks">
-        <svg class="scene-svg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="peakLeft" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#8b556b"/>
-              <stop offset="55%" stop-color="#4e3045"/>
-              <stop offset="100%" stop-color="#221928"/>
-            </linearGradient>
-            <linearGradient id="peakMain" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#f1bea8" stop-opacity=".85"/>
-              <stop offset="35%" stop-color="#885068"/>
-              <stop offset="100%" stop-color="#261b2c"/>
-            </linearGradient>
-          </defs>
-          <path d="M-60 640 L180 280 L360 330 L560 540 L-60 660 Z" fill="url(#peakLeft)" opacity=".8"/>
-          <path d="M410 660 L820 155 L970 110 L1490 480 L1490 740 L410 740 Z" fill="url(#peakMain)" opacity=".92"/>
-          <path d="M820 155 L970 110 L1080 295 L930 270 L890 410 L760 350 Z" fill="#f7cfb6" opacity=".32"/>
-          <path d="M-40 620 Q360 440 720 560 T1480 510 L1480 800 L-40 800 Z" fill="#2a1f31" opacity=".88"/>
-        </svg>
+      <!-- Depth Plane 2: Dynamic Lantern Flares & Rolling Valley Mist -->
+      <div class="scene-layer layer-atmosphere">
+        <span class="lantern-flare f1"></span>
+        <span class="lantern-flare f2"></span>
+        <span class="lantern-flare f3"></span>
+        <span class="lantern-flare f4"></span>
+        <span class="lantern-flare f-toro"></span>
         <div class="mist-band"></div>
+        <div class="mist-band mist-band-2"></div>
       </div>
 
-      <!-- Layer 2: Stylized Japanese Kanji Backdrop -->
+      <!-- Depth Plane 3: Floating Kanji in Mid-Z Space -->
       <div class="scene-layer layer-kanji">
         <div class="kanji-bg">秘伝</div>
       </div>
 
-      <!-- Layer 3: Elevated Shinobi Shrine Pavilion & Stone Stairs -->
-      <div class="scene-layer layer-shrine">
-        <svg class="scene-svg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#223542"/>
-              <stop offset="50%" stop-color="#17202b"/>
-              <stop offset="100%" stop-color="#0f0e13"/>
-            </linearGradient>
-            <radialGradient id="hearthLight" cx="50%" cy="60%" r="55%">
-              <stop offset="0%" stop-color="#fff0a8"/>
-              <stop offset="45%" stop-color="#e6943a" stop-opacity=".85"/>
-              <stop offset="100%" stop-color="#8a2820" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#162936"/>
-              <stop offset="100%" stop-color="#0c151d"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Shrine Cliff Hill -->
-          <path d="M70 790 C90 540 160 460 330 455 C490 450 570 500 675 615 L770 790 Z" fill="url(#hillGrad)"/>
-          <!-- Stone Stairs descending -->
-          <g fill="#bca792" opacity=".86">
-            <polygon points="415,465 505,465 525,484 425,484"/>
-            <polygon points="426,488 527,488 548,509 438,509"/>
-            <polygon points="440,514 551,514 574,537 454,537"/>
-            <polygon points="456,543 577,543 602,569 472,569"/>
-            <polygon points="475,575 606,575 634,604 494,604"/>
-            <polygon points="498,610 638,610 668,642 518,642"/>
-          </g>
-
-          <!-- Shrine Pavilion Structure -->
-          <g transform="translate(155, 160)">
-            <!-- Hearth Glow -->
-            <ellipse class="hearth-glow" cx="195" cy="225" rx="85" ry="62" fill="url(#hearthLight)"/>
-            <!-- Columns & Inner Chamber -->
-            <rect x="105" y="160" width="180" height="105" fill="#2d1a19"/>
-            <rect x="155" y="182" width="80" height="75" fill="#4f2318"/>
-            <polygon class="hearth-glow" points="195,195 178,242 212,242" fill="#ffd97d"/>
-            <!-- Wooden Pillars -->
-            <rect x="115" y="160" width="12" height="105" fill="#45281c"/>
-            <rect x="263" y="160" width="12" height="105" fill="#45281c"/>
-            <!-- Deck & Railing -->
-            <rect x="65" y="262" width="260" height="14" fill="#3a2319"/>
-            <rect x="65" y="236" width="260" height="6" fill="#523223"/>
-            <g fill="#42261a">
-              <rect x="75" y="236" width="6" height="28"/>
-              <rect x="105" y="236" width="6" height="28"/>
-              <rect x="135" y="236" width="6" height="28"/>
-              <rect x="249" y="236" width="6" height="28"/>
-              <rect x="279" y="236" width="6" height="28"/>
-              <rect x="309" y="236" width="6" height="28"/>
-            </g>
-            <!-- Curved Pagoda Roof & Spire -->
-            <path d="M195 0 L212 95 C255 135 330 156 382 146 C340 175 268 182 195 180 C122 182 50 175 8 146 C60 156 135 135 178 95 Z" fill="url(#roofGrad)"/>
-            <path d="M8 146 C50 172 122 178 195 176 C268 178 340 172 382 146" fill="none" stroke="#cfa85c" stroke-width="2" opacity=".55"/>
-
-            <!-- Swinging Hanging Lanterns -->
-            <g class="lantern-swing" transform="translate(26, 152)">
-              <line x1="0" y1="0" x2="0" y2="14" stroke="#cfa85c" stroke-width="2"/>
-              <rect x="-8" y="14" width="16" height="22" rx="6" fill="#ffcf70" stroke="#75251a" stroke-width="2"/>
-              <circle cx="0" cy="25" r="18" fill="#ffbe55" opacity=".24"/>
-            </g>
-            <g class="lantern-swing alt" transform="translate(364, 152)">
-              <line x1="0" y1="0" x2="0" y2="14" stroke="#cfa85c" stroke-width="2"/>
-              <rect x="-8" y="14" width="16" height="22" rx="6" fill="#ffcf70" stroke="#75251a" stroke-width="2"/>
-              <circle cx="0" cy="25" r="18" fill="#ffbe55" opacity=".24"/>
-            </g>
-          </g>
-        </svg>
-      </div>
-
-      <!-- Layer 4: Arched Wooden Bridge, Cranes & Stone Lantern -->
-      <div class="scene-layer layer-bridge">
-        <svg class="scene-svg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
-          <!-- Arched Bridge -->
-          <g fill="none" stroke="#3c2319">
-            <path d="M610 660 Q855 505 1130 660" stroke-width="18"/>
-            <path d="M618 625 Q855 470 1122 625" stroke-width="6" stroke="#5b3424"/>
-          </g>
-          <g stroke="#4b2b1e" stroke-width="5">
-            <line x1="665" y1="620" x2="665" y2="594"/>
-            <line x1="730" y1="582" x2="730" y2="554"/>
-            <line x1="800" y1="556" x2="800" y2="528"/>
-            <line x1="870" y1="548" x2="870" y2="520"/>
-            <line x1="940" y1="558" x2="940" y2="530"/>
-            <line x1="1010" y1="584" x2="1010" y2="556"/>
-            <line x1="1075" y1="620" x2="1075" y2="594"/>
-          </g>
-
-          <!-- Graceful Cranes in Misty Shallows -->
-          <g fill="#f1e4eb" opacity=".9">
-            <path d="M595 705 Q605 680 622 674 L636 654 L646 658 L636 664 L628 690 Q625 712 612 722 L610 742 L605 742 L606 720 Z"/>
-            <path d="M805 682 Q813 662 825 656 L832 642 L840 645 L832 650 L828 672 Q826 690 816 698 L815 714 L810 714 L811 696 Z"/>
-          </g>
-
-          <!-- Traditional Stone Lantern (Toro) on Right -->
-          <g transform="translate(1205, 485)">
-            <ellipse cx="42" cy="82" rx="46" ry="46" fill="#ffca69" opacity=".2"/>
-            <polygon points="42,0 14,32 70,32" fill="#231c29"/>
-            <rect x="6" y="32" width="72" height="10" rx="3" fill="#18131d"/>
-            <rect x="22" y="42" width="40" height="38" fill="#1a141f"/>
-            <rect x="30" y="48" width="24" height="24" rx="2" fill="#ffd27a" class="hearth-glow"/>
-            <rect x="14" y="80" width="56" height="12" rx="2" fill="#18131d"/>
-            <polygon points="24,92 60,92 72,175 12,175" fill="#141019"/>
-          </g>
-        </svg>
-      </div>
-
-      <!-- Layer 5: Foreground Silhouetted Rocks -->
-      <div class="scene-layer layer-fg">
-        <svg class="scene-svg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
-          <path d="M-20 800 L-20 580 Q45 450 95 450 Q145 460 190 615 Q260 630 340 695 Q480 680 610 740 Q760 715 920 740 Q1080 660 1240 665 Q1350 615 1460 675 L1460 800 Z" fill="#0d0c11"/>
-        </svg>
+      <!-- Depth Plane 4: Foreground Depth Vignette & Mist Edge -->
+      <div class="scene-layer layer-fg-depth">
+        <div class="fg-shadow"></div>
       </div>
     </div>
 
-    <!-- Hero Title & CTA Panel -->
+    <!-- Depth Plane 5: Floating Hero Title & CTA Panel -->
     <div class="hero-inner">
       <div class="hero-copy">
         <span class="stamp">Mission 02 · Shinobi Tales 1.0</span>

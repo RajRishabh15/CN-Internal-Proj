@@ -107,8 +107,8 @@ const Effects3D = (() => {
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    const PETAL_COUNT = width < 700 ? 22 : 42;
-    const EMBER_COUNT = width < 700 ? 12 : 22;
+    const PETAL_COUNT = width < 700 ? 28 : 54;
+    const EMBER_COUNT = width < 700 ? 12 : 20;
 
     const petals = Array.from({ length: PETAL_COUNT }, () => makePetal(true));
     const embers = Array.from({ length: EMBER_COUNT }, () => makeEmber(true));
@@ -129,7 +129,7 @@ const Effects3D = (() => {
         vry: (Math.random() - 0.5) * 0.04,
         vrz: (Math.random() - 0.5) * 0.025,
         swayPhase: Math.random() * Math.PI * 2,
-        hue: Math.random() > 0.25 ? 'rgba(244, 198, 212,' : 'rgba(232, 152, 174,'
+        hue: Math.random() > 0.3 ? 'rgba(255, 196, 224,' : 'rgba(238, 166, 232,'
       };
     }
 
@@ -190,7 +190,7 @@ const Effects3D = (() => {
       const alpha = (0.18 + e.z * 0.32) * pulse;
       ctx.beginPath();
       ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(226, 178, 92, ${alpha.toFixed(2)})`;
+      ctx.fillStyle = `rgba(248, 186, 212, ${alpha.toFixed(2)})`;
       ctx.fill();
     }
 
