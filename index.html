@@ -3,20 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Hidden Scroll</title>
+  <title>The Hidden Scroll — Shinobi Tales 1.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <canvas id="sakura-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
   <header class="top">
-    <a class="brand" href="#/"><span class="seal">巻</span> The Hidden Scroll</a>
+    <a class="brand" href="#/">
+      <span class="seal" aria-hidden="true">巻</span>
+      <span class="brand-text">THE HIDDEN SCROLL</span>
+    </a>
     <nav id="nav" aria-label="Main"></nav>
   </header>
+
   <main id="app" tabindex="-1"></main>
+
   <div id="toast" role="status" aria-live="polite"></div>
-  <footer>Shinobi Tales 1.0 · Mission 02 · Demo build: data stays in this browser</footer>
+
+  <footer>
+    <span>Shinobi Tales 1.0 · Mission 02 · The Hidden Scroll</span>
+    <span class="foot-dot" aria-hidden="true">◆</span>
+    <span>Demo build: data persists in this browser</span>
+  </footer>
+
   <script src="js/store.js"></script>
+  <script src="js/effects3d.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
